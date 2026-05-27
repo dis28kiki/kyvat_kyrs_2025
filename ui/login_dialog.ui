@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>LoginDialog</class>
+ <widget class="QDialog" name="LoginDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>450</width>
+    <height>550</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>450</width>
+    <height>550</height>
+   </size>
+  </property>
+  <property name="maximumSize">
+   <size>
+    <width>450</width>
+    <height>550</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Вход в систему | Академия Знаний</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QDialog {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #667eea, stop:1 #764ba2);
+   }
+
+   /* Контейнер для формы */
+   QFrame#formContainer {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+   }
+
+   /* Заголовок */
+   QLabel#titleLabel {
+    color: #2d3748;
+    font-size: 20px;
+    font-weight: bold;
+   }
+
+   QLabel#subtitleLabel {
+    color: #718096;
+    font-size: 13px;
+   }
+
+   /* Горизонтальная линия */
+   QFrame#separator {
+    background-color: #e2e8f0;
+    max-height: 2px;
+    border-radius: 1px;
+    margin: 5px 0px;
+   }
+
+   /* Метки полей */
+   QLabel#loginLabel, QLabel#passwordLabel, QLabel#roleLabel {
+    color: #4a5568;
+    font-size: 13px;
+    font-weight: bold;
+   }
+
+   /* Поля ввода */
+   QLineEdit {
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f7fafc;
+    font-size: 14px;
+    color: #2d3748;
+    min-height: 20px;
+   }
+
+   QLineEdit:focus {
+    border-color: #667eea;
+    background-color: white;
+   }
+
+   QLineEdit:hover {
+    border-color: #a0aec0;
+    background-color: white;
+   }
+
+   QLineEdit::placeholder {
+    color: #a0aec0;
+   }
+
+   /* Выпадающий список */
+   QComboBox {
+    padding: 12px 15px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    background-color: #f7fafc;
+    font-size: 14px;
+    color: #2d3748;
+    min-height: 20px;
+   }
+
+   QComboBox:focus {
+    border-color: #667eea;
+    background-color: white;
+   }
+
+   QComboBox:hover {
+    border-color: #a0aec0;
+    background-color: white;
+   }
+
+   QComboBox::drop-down {
+    border: none;
+    padding-right: 15px;
+   }
+
+   QComboBox QAbstractItemView {
+    background-color: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    padding: 5px;
+    selection-background-color: #667eea;
+    selection-color: white;
+   }
+
+   /* Кнопка Войти */
+   QPushButton#loginButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #667eea, stop:1 #764ba2);
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 45px;
+   }
+
+   QPushButton#loginButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #5a67d8, stop:1 #6b46a1);
+   }
+
+   QPushButton#loginButton:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+        stop:0 #4c51bf, stop:1 #553c9a);
+   }
+
+   /* Кнопка Выход */
+   QPushButton#cancelButton {
+    background-color: transparent;
+    color: #718096;
+    padding: 14px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    min-height: 45px;
+   }
+
+   QPushButton#cancelButton:hover {
+    background-color: #f7fafc;
+    color: #4a5568;
+    border-color: #a0aec0;
+   }
+
+   QPushButton#cancelButton:pressed {
+    background-color: #edf2f7;
+   }
+
+   /* Сообщение об ошибке */
+   QLabel#errorLabel {
+    color: #e53e3e;
+    font-size: 13px;
+    font-weight: bold;
+    background-color: #fff5f5;
+    border: 1px solid #fed7d7;
+    border-radius: 6px;
+    padding: 10px;
+   }
+
+   /* Логотип */
+   QLabel#logoLabel {
+    font-size: 56px;
+   }</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>0</number>
+   </property>
+   <property name="leftMargin">
+    <number>30</number>
+   </property>
+   <property name="topMargin">
+    <number>30</number>
+   </property>
+   <property name="rightMargin">
+    <number>30</number>
+   </property>
+   <property name="bottomMargin">
+    <number>30</number>
+   </property>
+   <item>
+    <widget class="QFrame" name="formContainer">
+     <property name="frameShape">
+      <enum>QFrame::Shape::StyledPanel</enum>
+     </property>
+     <property name="frameShadow">
+      <enum>QFrame::Shadow::Raised</enum>
+     </property>
+     <layout class="QVBoxLayout" name="formLayout">
+      <property name="spacing">
+       <number>12</number>
+      </property>
+      <property name="leftMargin">
+       <number>30</number>
+      </property>
+      <property name="topMargin">
+       <number>25</number>
+      </property>
+      <property name="rightMargin">
+       <number>30</number>
+      </property>
+      <property name="bottomMargin">
+       <number>30</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="titleLabel">
+        <property name="text">
+         <string>Учет успеваемости</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="subtitleLabel">
+        <property name="text">
+         <string>Войдите в систему для продолжения работы</string>
+        </property>
+        <property name="alignment">
+         <set>Qt::AlignmentFlag::AlignCenter</set>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QFrame" name="separator">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>2</height>
+         </size>
+        </property>
+        <property name="frameShape">
+         <enum>QFrame::Shape::HLine</enum>
+        </property>
+        <property name="frameShadow">
+         <enum>QFrame::Shadow::Sunken</enum>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="loginLineEdit">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="placeholderText">
+         <string>Введите логин</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLineEdit" name="passwordLineEdit">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>48</height>
+         </size>
+        </property>
+        <property name="echoMode">
+         <enum>QLineEdit::EchoMode::Password</enum>
+        </property>
+        <property name="placeholderText">
+         <string>Введите пароль</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="loginButton">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>55</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>Войти</string>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="cancelButton">
+        <property name="minimumSize">
+         <size>
+          <width>0</width>
+          <height>55</height>
+         </size>
+        </property>
+        <property name="cursor">
+         <cursorShape>PointingHandCursor</cursorShape>
+        </property>
+        <property name="text">
+         <string>Выход</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

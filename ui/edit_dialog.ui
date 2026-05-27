@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>EditDialog</class>
+ <widget class="QDialog" name="EditDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>450</width>
+    <height>300</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string/>
+  </property>
+  <property name="styleSheet">
+   <string notr="true"><![CDATA[
+QDialog {
+    background: #ffffff;
+}
+QLabel {
+    color: #1f2d3d;
+    font-size: 13px;
+}
+QLineEdit, QComboBox, QDateEdit, QSpinBox {
+    background: #ffffff;
+    border: 1px solid #b9d9f2;
+    border-radius: 6px;
+    padding: 6px 8px;
+    color: #1f2d3d;
+    selection-background-color: #8ecae6;
+    selection-color: #ffffff;
+}
+QLineEdit:focus, QComboBox:focus, QDateEdit:focus, QSpinBox:focus {
+    border: 1px solid #4ea8de;
+    background: #f7fbff;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 22px;
+}
+QComboBox::down-arrow {
+    image: none;
+    width: 0px;
+    height: 0px;
+}
+QComboBox QAbstractItemView {
+    background: #ffffff;
+    color: #1f2d3d;
+    border: 1px solid #9fd0f0;
+    selection-background-color: #d9efff;
+    selection-color: #1f2d3d;
+    outline: 0;
+}
+QComboBox QAbstractItemView::item {
+    min-height: 24px;
+    padding: 4px 8px;
+}
+QComboBox QAbstractItemView::item:selected {
+    background: #d9efff;
+    color: #1f2d3d;
+}
+QPushButton {
+    background: #eaf6ff;
+    color: #1f2d3d;
+    border: 1px solid #9fd0f0;
+    border-radius: 6px;
+    padding: 7px 16px;
+}
+QPushButton:hover {
+    background: #d9efff;
+}
+QPushButton:pressed {
+    background: #c7e7fb;
+}
+#saveButton {
+    background: #4ea8de;
+    color: #ffffff;
+    border: 1px solid #3b93c7;
+}
+#saveButton:hover {
+    background: #3f99cf;
+}
+#saveButton:pressed {
+    background: #338bbc;
+}
+QStackedWidget {
+    background: #ffffff;
+    border: 1px solid #d6e8f5;
+    border-radius: 10px;
+}
+]]></string>
+  </property>
+  <layout class="QVBoxLayout" name="verticalLayout">
+   <item>
+    <widget class="QStackedWidget" name="editStack">
+     <widget class="QWidget" name="pageStudent">
+      <layout class="QFormLayout" name="formLayoutStudent">
+       <item row="0" column="0">
+        <widget class="QLabel" name="labelStudentLastName">
+         <property name="text"><string>Фамилия*</string></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="studentLastName"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="labelStudentFirstName">
+         <property name="text"><string>Имя*</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="studentFirstName"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="labelStudentMiddleName">
+         <property name="text"><string>Отчество</string></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="studentMiddleName"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="labelStudentGroup">
+         <property name="text"><string>Группа</string></property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QComboBox" name="studentGroup"/>
+       </item>
+       <item row="4" column="0">
+        <widget class="QLabel" name="labelStudentPhone">
+         <property name="text"><string>Телефон</string></property>
+        </widget>
+       </item>
+       <item row="4" column="1">
+        <widget class="QLineEdit" name="studentPhone"/>
+       </item>
+       <item row="5" column="0">
+        <widget class="QLabel" name="labelStudentEmail">
+         <property name="text"><string>Email</string></property>
+        </widget>
+       </item>
+       <item row="5" column="1">
+        <widget class="QLineEdit" name="studentEmail"/>
+       </item>
+       <item row="6" column="0">
+        <widget class="QLabel" name="labelStudentBirthDate">
+         <property name="text"><string>Дата рождения</string></property>
+        </widget>
+       </item>
+       <item row="6" column="1">
+        <widget class="QDateEdit" name="studentBirthDate">
+         <property name="calendarPopup"><bool>true</bool></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pageTeacher">
+      <layout class="QFormLayout" name="formLayoutTeacher">
+       <item row="0" column="0">
+        <widget class="QLabel" name="labelTeacherLastName">
+         <property name="text"><string>Фамилия*</string></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="teacherLastName"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="labelTeacherFirstName">
+         <property name="text"><string>Имя*</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QLineEdit" name="teacherFirstName"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="labelTeacherMiddleName">
+         <property name="text"><string>Отчество</string></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QLineEdit" name="teacherMiddleName"/>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="labelTeacherPhone">
+         <property name="text"><string>Телефон</string></property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QLineEdit" name="teacherPhone"/>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="pageGroup">
+      <layout class="QFormLayout" name="formLayoutGroup">
+       <item row="0" column="0">
+        <widget class="QLabel" name="labelGroupName">
+         <property name="text"><string>Название*</string></property>
+        </widget>
+       </item>
+       <item row="0" column="1">
+        <widget class="QLineEdit" name="groupName"/>
+       </item>
+       <item row="1" column="0">
+        <widget class="QLabel" name="labelGroupSpecialty">
+         <property name="text"><string>Специальность</string></property>
+        </widget>
+       </item>
+       <item row="1" column="1">
+        <widget class="QComboBox" name="groupSpecialty"/>
+       </item>
+       <item row="2" column="0">
+        <widget class="QLabel" name="labelGroupAdmissionYear">
+         <property name="text"><string>Год поступления</string></property>
+        </widget>
+       </item>
+       <item row="2" column="1">
+        <widget class="QSpinBox" name="groupAdmissionYear">
+         <property name="minimum"><number>1900</number></property>
+         <property name="maximum"><number>2100</number></property>
+        </widget>
+       </item>
+       <item row="3" column="0">
+        <widget class="QLabel" name="labelGroupGraduationYear">
+         <property name="text"><string>Год выпуска</string></property>
+        </widget>
+       </item>
+       <item row="3" column="1">
+        <widget class="QSpinBox" name="groupGraduationYear">
+         <property name="minimum"><number>1900</number></property>
+         <property name="maximum"><number>2100</number></property>
+        </widget>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <layout class="QHBoxLayout" name="buttonLayout">
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation"><enum>Qt::Horizontal</enum></property>
+       <property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="saveButton">
+       <property name="text"><string>Сохранить</string></property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="cancelButton">
+       <property name="text"><string>Отмена</string></property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>

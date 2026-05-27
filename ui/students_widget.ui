@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>StudentsWidget</class>
+ <widget class="QWidget" name="StudentsWidget">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>900</width>
+    <height>600</height>
+   </rect>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QWidget {
+    background-color: #f8f9fa;
+    font-family: "Segoe UI", Arial, sans-serif;
+   }
+
+   /* Поиск */
+   QLineEdit#searchEdit {
+    padding: 10px 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    background-color: white;
+    font-size: 13px;
+    color: #495057;
+   }
+
+   QLineEdit#searchEdit:focus {
+    border-color: #4dabf7;
+    background-color: #f8f9fa;
+   }
+
+   QLineEdit#searchEdit::placeholder {
+    color: #adb5bd;
+   }
+
+   /* Кнопка Найти */
+   QPushButton#searchButton {
+    background-color: white;
+    color: #495057;
+    padding: 10px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+   }
+
+   QPushButton#searchButton:hover {
+    background-color: #f1f3f5;
+    border-color: #dee2e6;
+   }
+
+   /* Кнопка Добавить */
+   QPushButton#addButton {
+    background-color: #4dabf7;
+    color: white;
+    padding: 10px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+   }
+
+   QPushButton#addButton:hover {
+    background-color: #339af0;
+   }
+
+   QPushButton#addButton:pressed {
+    background-color: #228be6;
+   }
+
+   /* Вкладки */
+   QTabWidget::pane {
+    border: none;
+    background-color: white;
+    border-radius: 12px;
+   }
+
+   QTabBar::tab {
+    background-color: transparent;
+    color: #868e96;
+    padding: 12px 24px;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-size: 13px;
+    font-weight: 500;
+    margin-right: 4px;
+   }
+
+   QTabBar::tab:selected {
+    color: #4dabf7;
+    border-bottom: 3px solid #4dabf7;
+    font-weight: 600;
+   }
+
+   QTabBar::tab:hover {
+    color: #495057;
+    background-color: #f8f9fa;
+    border-radius: 8px 8px 0 0;
+   }
+
+   /* Таблицы */
+   QTableWidget {
+    background-color: white;
+    border: none;
+    gridline-color: #f1f3f5;
+    font-size: 13px;
+    border-radius: 12px;
+   }
+
+   QTableWidget::item {
+    padding: 12px 16px;
+    border-bottom: 1px solid #f1f3f5;
+    color: #495057;
+   }
+
+   QTableWidget::item:selected {
+    background-color: #e7f5ff;
+    color: #1971c2;
+   }
+
+   QTableWidget::item:hover {
+    background-color: #f8f9fa;
+   }
+
+   QHeaderView::section {
+    background-color: #f8f9fa;
+    color: #868e96;
+    padding: 12px 16px;
+    border: none;
+    border-bottom: 2px solid #e9ecef;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+   }
+
+   /* Кнопки действий */
+   QPushButton#editStudentButton, QPushButton#editGroupButton, QPushButton#editSpecialtyButton {
+    background-color: white;
+    color: #495057;
+    padding: 10px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+   }
+
+   QPushButton#editStudentButton:hover, QPushButton#editGroupButton:hover, QPushButton#editSpecialtyButton:hover {
+    background-color: #f8f9fa;
+    border-color: #4dabf7;
+    color: #4dabf7;
+   }
+
+   QPushButton#deleteStudentButton, QPushButton#deleteGroupButton, QPushButton#deleteSpecialtyButton {
+    background-color: white;
+    color: #495057;
+    padding: 10px 20px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+   }
+
+   QPushButton#deleteStudentButton:hover, QPushButton#deleteGroupButton:hover, QPushButton#deleteSpecialtyButton:hover {
+    background-color: #fff5f5;
+    border-color: #ff6b6b;
+    color: #ff6b6b;
+   }</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainLayout">
+   <property name="spacing">
+    <number>15</number>
+   </property>
+   <property name="leftMargin">
+    <number>15</number>
+   </property>
+   <property name="topMargin">
+    <number>15</number>
+   </property>
+   <property name="rightMargin">
+    <number>15</number>
+   </property>
+   <property name="bottomMargin">
+    <number>15</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="topPanel">
+     <property name="spacing">
+      <number>12</number>
+     </property>
+     <item>
+      <widget class="QLineEdit" name="searchEdit">
+       <property name="minimumSize">
+        <size>
+         <width>300</width>
+         <height>40</height>
+        </size>
+       </property>
+       <property name="placeholderText">
+        <string>🔍  Поиск по ФИО или группе...</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QPushButton" name="searchButton">
+       <property name="text">
+        <string>Найти</string>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>0</width>
+         <height>40</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <spacer name="horizontalSpacer">
+       <property name="orientation">
+        <enum>Qt::Horizontal</enum>
+       </property>
+       <property name="sizeHint" stdset="0">
+        <size>
+         <width>40</width>
+         <height>20</height>
+        </size>
+       </property>
+      </spacer>
+     </item>
+     <item>
+      <widget class="QPushButton" name="addButton">
+       <property name="text">
+        <string>+ Добавить</string>
+       </property>
+       <property name="cursor">
+        <cursorShape>PointingHandCursor</cursorShape>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>120</width>
+         <height>40</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QTabWidget" name="mainTabs">
+     <property name="currentIndex">
+      <number>0</number>
+     </property>
+     <widget class="QWidget" name="studentsTab">
+      <attribute name="title">
+       <string>Студенты</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="studentsLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QTableWidget" name="studentsTable">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="showGrid">
+          <bool>false</bool>
+         </property>
+         <property name="columnCount">
+          <number>7</number>
+         </property>
+         <column>
+          <property name="text">
+           <string>ID</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Фамилия</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Имя</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Отчество</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Группа</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Телефон</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Email</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="studentsButtons">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <spacer name="studentsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="editStudentButton">
+           <property name="text">
+            <string>✏ Редактировать</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="deleteStudentButton">
+           <property name="text">
+            <string>🗑 Удалить</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="groupsTab">
+      <attribute name="title">
+       <string>Группы</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="groupsLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QTableWidget" name="groupsTable">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="showGrid">
+          <bool>false</bool>
+         </property>
+         <property name="columnCount">
+          <number>5</number>
+         </property>
+         <column>
+          <property name="text">
+           <string>ID</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Название</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Специальность</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Год поступления</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Год выпуска</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="groupsButtons">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <spacer name="groupsSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="editGroupButton">
+           <property name="text">
+            <string>✏ Редактировать</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="deleteGroupButton">
+           <property name="text">
+            <string>🗑 Удалить</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+     <widget class="QWidget" name="specialtiesTab">
+      <attribute name="title">
+       <string>Специальности</string>
+      </attribute>
+      <layout class="QVBoxLayout" name="specialtiesLayout">
+       <property name="spacing">
+        <number>12</number>
+       </property>
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>15</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>15</number>
+       </property>
+       <item>
+        <widget class="QTableWidget" name="specialtiesTable">
+         <property name="editTriggers">
+          <set>QAbstractItemView::NoEditTriggers</set>
+         </property>
+         <property name="alternatingRowColors">
+          <bool>true</bool>
+         </property>
+         <property name="selectionBehavior">
+          <enum>QAbstractItemView::SelectRows</enum>
+         </property>
+         <property name="showGrid">
+          <bool>false</bool>
+         </property>
+         <property name="columnCount">
+          <number>3</number>
+         </property>
+         <column>
+          <property name="text">
+           <string>ID</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Код</string>
+          </property>
+         </column>
+         <column>
+          <property name="text">
+           <string>Название</string>
+          </property>
+         </column>
+        </widget>
+       </item>
+       <item>
+        <layout class="QHBoxLayout" name="specialtiesButtons">
+         <property name="spacing">
+          <number>10</number>
+         </property>
+         <item>
+          <spacer name="specialtiesSpacer">
+           <property name="orientation">
+            <enum>Qt::Horizontal</enum>
+           </property>
+           <property name="sizeHint" stdset="0">
+            <size>
+             <width>40</width>
+             <height>20</height>
+            </size>
+           </property>
+          </spacer>
+         </item>
+         <item>
+          <widget class="QPushButton" name="editSpecialtyButton">
+           <property name="text">
+            <string>✏ Редактировать</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QPushButton" name="deleteSpecialtyButton">
+           <property name="text">
+            <string>🗑 Удалить</string>
+           </property>
+           <property name="cursor">
+            <cursorShape>PointingHandCursor</cursorShape>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
