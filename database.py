@@ -358,17 +358,18 @@ class Database:
 
         # ============ ЖУРНАЛ ============
 
-    def get_journal_records(self,
+    def get_journal_records(
+        self,
         group_id=None,
         discipline_id=None,
         date_from=None,
         date_to=None,
-        student_id=None
+        student_id=None,
     ):
         """
         Получить записи журнала с фильтрами.
-        Так как в Журнал нет связи со студентом, показываем группу.
         """
+
         query = """
             SELECT
                 Журнал.Id_Журнала_РК as Id,
@@ -383,25 +384,38 @@ class Database:
                 Преподаватель.Id_Преподавателя_РК as преподаватель_Id,
                 Преподаватель.фамилия || ' ' || Преподаватель.имя as Преподаватель
             FROM Журнал
-            LEFT JOIN Группа ON Журнал.Id_Группы_FK = Группа.Id_группы_РК
-            LEFT JOIN Дисциплина ON Журнал.Id_Дисциплина_FK = Дисциплина.Id_Дисциплины_РК
-            LEFT JOIN Преподаватель ON Журнал.Id_Преподаватели_FK = Преподаватель.Id_Преподавателя_РК
+            LEFT JOIN Группа
+                ON Журнал.Id_Группы_FK = Группа.Id_группы_РК
+            LEFT JOIN Дисциплина
+                ON Журнал.Id_Дисциплина_FK = Дисциплина.Id_Дисциплины_РК
+            LEFT JOIN Преподаватель
+                ON Журнал.Id_Преподаватели_FK = Преподаватель.Id_Преподавателя_РК
             WHERE 1=1
-            if student_id:
-                query += " AND Журнал.Id_студента_FK = ?"
-                params.append(student_id)
         """
+
         params = []
 
+        # Фильтр по студенту
+        if student_id:
+            query += " AND Журнал.Id_студента_FK = ?"
+            params.append(student_id)
+
+        # Фильтр по группе
         if group_id:
             query += " AND Журнал.Id_Группы_FK = ?"
             params.append(group_id)
+
+        # Фильтр по дисциплине
         if discipline_id:
             query += " AND Журнал.Id_Дисциплина_FK = ?"
             params.append(discipline_id)
+
+        # Фильтр по дате ОТ
         if date_from:
             query += " AND Журнал.Дата_занятия >= ?"
             params.append(date_from)
+
+        # Фильтр по дате ДО
         if date_to:
             query += " AND Журнал.Дата_занятия <= ?"
             params.append(date_to)
@@ -409,6 +423,7 @@ class Database:
         query += " ORDER BY Журнал.Дата_занятия DESC"
 
         self.cursor.execute(query, params)
+
         return self.cursor.fetchall()
 
     def add_journal_record(
@@ -507,7 +522,6 @@ class Database:
         result = []
 
         for student in students:
-
             query_record = """
                 SELECT
                     Журнал.Id_Журнала_РК as record_id,
